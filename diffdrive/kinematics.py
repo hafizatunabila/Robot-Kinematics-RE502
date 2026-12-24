@@ -31,3 +31,14 @@ def inverse(v: float, w: float, wheel_base: float) -> tuple[float, float]:
     v_left = v - w * wheel_base / 2.0
     v_right = v + w * wheel_base / 2.0
     return v_left, v_right
+
+def odometry_from_ticks(
+    ticks_l: int,
+    ticks_r: int,
+    ticks_per_rev: int,
+    wheel_radius: float,
+    wheel_base: float,
+) -> tuple[float, float]:
+    """Tick encoder -> jarak tempuh (m) dan perubahan arah (rad)."""
+    meter_per_tick = 2.0 * math.pi * wheel_radius / ticks_per_rev
+    return forward(ticks_l * meter_per_tick, ticks_r * meter_per_tick, wheel_base)
